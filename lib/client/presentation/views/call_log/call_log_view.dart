@@ -208,11 +208,11 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
         label = 'Пропущен';
         icon = Icons.call_missed_rounded;
       } else if (status == 'сброшен' || status == 'отклонен') {
-        color = Colors.orangeAccent;
+        color = AppColors.warning;
         label = 'Сброшен';
         icon = Icons.phone_disabled_rounded;
       } else if (call.durationSeconds > 0 || status == 'принят' || status == 'успех') {
-        color = const Color(0xFF10B981);
+        color = AppColors.wiredAudio;
         label = 'Принят';
         icon = Icons.call_received_rounded;
       } else {
@@ -222,7 +222,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
       }
     } else {
       if (call.durationSeconds > 0 || status == 'успех' || status == 'дозвон') {
-        color = const Color(0xFF10B981);
+        color = AppColors.wiredAudio;
         label = 'Дозвон';
         icon = Icons.call_made_rounded;
       } else if (status == 'ндз') {
@@ -365,7 +365,6 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 1.5,
-                  fontFamily: 'Outfit',
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -416,21 +415,21 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
             "В диалоге (сегодня)",
             _formatDurationHuman(totalTalkSec),
             Icons.record_voice_over_rounded,
-            const Color(0xFF10B981),
+            AppColors.wiredAudio,
           ),
           const SizedBox(width: 12),
           _buildKpiCard(
             "Входящие",
             "$incoming",
             Icons.call_received_rounded,
-            const Color(0xFF10B981),
+            AppColors.wiredAudio,
           ),
           const SizedBox(width: 12),
           _buildKpiCard(
             "Исходящие",
             "$outgoing",
             Icons.call_made_rounded,
-            Colors.blueAccent,
+            AppColors.info,
           ),
           const SizedBox(width: 12),
           _buildKpiCard(
@@ -477,7 +476,6 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        fontFamily: 'Outfit',
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -614,7 +612,6 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'Outfit',
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -635,12 +632,12 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: group.totalTalkDurationSeconds > 0
-                  ? const Color(0xFF10B981).withValues(alpha: 0.15)
+                  ? AppColors.wiredAudio.withValues(alpha: 0.15)
                   : AppColors.border.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: group.totalTalkDurationSeconds > 0
-                    ? const Color(0xFF10B981).withValues(alpha: 0.35)
+                    ? AppColors.wiredAudio.withValues(alpha: 0.35)
                     : AppColors.border,
               ),
             ),
@@ -651,7 +648,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                   Icons.record_voice_over_rounded,
                   size: 14,
                   color: group.totalTalkDurationSeconds > 0
-                      ? const Color(0xFF10B981)
+                      ? AppColors.wiredAudio
                       : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 6),
@@ -661,7 +658,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: group.totalTalkDurationSeconds > 0
-                        ? const Color(0xFF10B981)
+                        ? AppColors.wiredAudio
                         : AppColors.textSecondary,
                   ),
                 ),
@@ -672,7 +669,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                     style: TextStyle(
                       fontSize: 11,
                       color: group.totalTalkDurationSeconds > 0
-                          ? const Color(0xFF10B981).withValues(alpha: 0.8)
+                          ? AppColors.wiredAudio.withValues(alpha: 0.8)
                           : AppColors.textSecondary,
                     ),
                   ),
@@ -704,24 +701,24 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                 const SizedBox(width: 6),
                 Container(width: 1, height: 10, color: AppColors.border),
                 const SizedBox(width: 6),
-                const Icon(Icons.call_received_rounded, size: 11, color: Color(0xFF10B981)),
+                const Icon(Icons.call_received_rounded, size: 11, color: AppColors.wiredAudio),
                 const SizedBox(width: 2),
                 Text(
                   "${group.incomingCount}",
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF10B981),
+                    color: AppColors.wiredAudio,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(width: 6),
-                const Icon(Icons.call_made_rounded, size: 11, color: Colors.blueAccent),
+                const Icon(Icons.call_made_rounded, size: 11, color: AppColors.info),
                 const SizedBox(width: 2),
                 Text(
                   "${group.outgoingCount}",
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Colors.blueAccent,
+                    color: AppColors.info,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -814,7 +811,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
             decoration: BoxDecoration(
               color: isMissed
                   ? AppColors.error.withValues(alpha: 0.15)
-                  : (isIncoming ? const Color(0xFF10B981) : Colors.blueAccent)
+                  : (isIncoming ? AppColors.wiredAudio : AppColors.info)
                       .withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
@@ -824,7 +821,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                   : (isIncoming ? Icons.call_received_rounded : Icons.call_made_rounded),
               color: isMissed
                   ? AppColors.error
-                  : (isIncoming ? const Color(0xFF10B981) : Colors.blueAccent),
+                  : (isIncoming ? AppColors.wiredAudio : AppColors.info),
               size: 20,
             ),
           ),
@@ -877,7 +874,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                       style: const TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
-                        fontFamily: 'monospace',
+                        fontFamily: AppTypography.monoFont,
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -923,7 +920,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                         fontSize: 13,
                         color: AppColors.textPrimary,
                         fontWeight: FontWeight.w600,
-                        fontFamily: 'monospace',
+                        fontFamily: AppTypography.monoFont,
                       ),
                     ),
                   ],
@@ -953,17 +950,17 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                       const Icon(
                         Icons.record_voice_over_rounded,
                         size: 13,
-                        color: Color(0xFF10B981),
+                        color: AppColors.wiredAudio,
                       ),
                     if (call.durationSeconds > 0) const SizedBox(width: 4),
                     Text(
                       _formatDuration(call.durationSeconds),
                       style: TextStyle(
                         fontSize: 13,
-                        fontFamily: 'monospace',
+                        fontFamily: AppTypography.monoFont,
                         fontWeight: FontWeight.w700,
                         color: call.durationSeconds > 0
-                            ? const Color(0xFF10B981)
+                            ? AppColors.wiredAudio
                             : AppColors.textSecondary,
                       ),
                     ),
@@ -975,7 +972,7 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
                   style: TextStyle(
                     fontSize: 10,
                     color: call.durationSeconds > 0
-                        ? const Color(0xFF10B981).withValues(alpha: 0.8)
+                        ? AppColors.wiredAudio.withValues(alpha: 0.8)
                         : AppColors.textSecondary,
                   ),
                 ),
@@ -1015,10 +1012,10 @@ class _CallLogViewState extends ConsumerState<CallLogView> {
             message: "Позвонить",
             child: IconButton(
               icon: const Icon(Icons.phone_in_talk_rounded, size: 18),
-              color: const Color(0xFF10B981),
+              color: AppColors.wiredAudio,
               style: IconButton.styleFrom(
-                backgroundColor: const Color(0xFF10B981).withValues(alpha: 0.12),
-                hoverColor: const Color(0xFF10B981).withValues(alpha: 0.25),
+                backgroundColor: AppColors.wiredAudio.withValues(alpha: 0.12),
+                hoverColor: AppColors.wiredAudio.withValues(alpha: 0.25),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 padding: const EdgeInsets.all(8),
               ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'theme.dart';
 
 /// Centralized logger and crash handler for SMS Host
 class AppLogger {
@@ -193,15 +194,15 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
     final isCrash = widget.error != null;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF090D16),
+      backgroundColor: AppColors.surfaceDialog,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: AppColors.textPrimaryLight,
         elevation: 0,
         title: Row(
           children: [
             Icon(
               isCrash ? Icons.error_outline_rounded : Icons.receipt_long_rounded,
-              color: isCrash ? Colors.redAccent : Colors.cyanAccent,
+              color: isCrash ? AppColors.error : AppColors.info,
               size: 20,
             ),
             const SizedBox(width: 8),
@@ -211,15 +212,15 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
                 fontSize: 14,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 1.0,
-                color: isCrash ? Colors.redAccent : Colors.white,
+                color: isCrash ? AppColors.error : Colors.white,
               ),
             ),
           ],
         ),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: Colors.cyanAccent,
-          labelColor: Colors.cyanAccent,
+          indicatorColor: AppColors.info,
+          labelColor: AppColors.info,
           unselectedLabelColor: Colors.white60,
           tabs: const [
             Tab(text: "Dart Логи"),
@@ -229,7 +230,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
         ),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Colors.cyanAccent))
+          ? const Center(child: CircularProgressIndicator(color: AppColors.info))
           : Column(
               children: [
                 if (widget.error != null)
@@ -239,14 +240,14 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
                     decoration: BoxDecoration(
                       color: Colors.red.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
+                      border: Border.all(color: AppColors.error.withValues(alpha: 0.5)),
                     ),
                     child: SelectableText(
                       "Исключение: ${widget.error}\n\nСтек:\n${widget.stackTrace ?? 'нет стека'}",
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,
-                        fontFamily: 'monospace',
+                        fontFamily: AppTypography.monoFont,
                       ),
                     ),
                   ),
@@ -276,7 +277,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF020617),
+        color: AppColors.surfaceConsole,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
       ),
@@ -285,9 +286,9 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
         child: SelectableText(
           content,
           style: const TextStyle(
-            color: Color(0xFF94A3B8),
+            color: AppColors.textSecondary,
             fontSize: 11,
-            fontFamily: 'monospace',
+            fontFamily: AppTypography.monoFont,
             height: 1.4,
           ),
         ),
@@ -303,7 +304,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
           margin: const EdgeInsets.only(bottom: 8),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFF0F172A),
+            color: AppColors.textPrimaryLight,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: Colors.white10),
           ),
@@ -314,10 +315,10 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
               Text(
                 e.value,
                 style: const TextStyle(
-                  color: Colors.cyanAccent,
+                  color: AppColors.info,
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
-                  fontFamily: 'monospace',
+                  fontFamily: AppTypography.monoFont,
                 ),
               ),
             ],
@@ -331,7 +332,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: const BoxDecoration(
-        color: Color(0xFF0F172A),
+        color: AppColors.textPrimaryLight,
         border: Border(top: BorderSide(color: Colors.white12)),
       ),
       child: Row(
@@ -339,7 +340,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
           Expanded(
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1E293B),
+                backgroundColor: AppColors.surfaceCallBar,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -388,7 +389,7 @@ class _StartupErrorScreenState extends State<StartupErrorScreen> with SingleTick
             const SizedBox(width: 8),
             IconButton(
               style: IconButton.styleFrom(
-                backgroundColor: Colors.blueAccent,
+                backgroundColor: AppColors.info,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.all(12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

@@ -65,25 +65,8 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E293B).withValues(alpha: 0.95),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF10B981).withValues(alpha: 0.4),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF10B981).withValues(alpha: 0.2),
-            blurRadius: 16,
-            spreadRadius: 2,
-            offset: const Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        color: AppColors.surfaceCallBar,
+        borderRadius: BorderRadius.circular(AppRadii.md),
       ),
       child: Row(
         children: [
@@ -93,16 +76,9 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
             child: Container(
               width: 38,
               height: 38,
-              decoration: BoxDecoration(
-                color: const Color(0xFF10B981),
+              decoration: const BoxDecoration(
+                color: AppColors.wiredAudio,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF10B981).withValues(alpha: 0.5),
-                    blurRadius: 10,
-                    spreadRadius: 2,
-                  ),
-                ],
               ),
               child: const Icon(
                 Icons.phone_in_talk_rounded,
@@ -155,8 +131,8 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
                       height: 7,
                       decoration: BoxDecoration(
                         color: isRinging
-                            ? const Color(0xFFF59E0B)
-                            : const Color(0xFF10B981),
+                            ? AppColors.warning
+                            : AppColors.success,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -177,20 +153,17 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
 
           // Live Timer Counter
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.12),
-                width: 1,
-              ),
+              color: AppColors.background.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
               _formatDuration(callState.durationSeconds),
               style: const TextStyle(
-                color: Color(0xFF34D399),
-                fontFamily: 'monospace',
+                color: AppColors.success,
+                fontFamily: AppTypography.monoFont,
+                fontFeatures: AppColors.tabularFigures,
                 fontSize: 15,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.0,
@@ -215,15 +188,9 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: isBt
-                        ? const Color(0xFF3B82F6).withValues(alpha: 0.2)
-                        : (isWired ? const Color(0xFF10B981).withValues(alpha: 0.2) : Colors.black.withValues(alpha: 0.3)),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: isBt
-                          ? const Color(0xFF3B82F6).withValues(alpha: 0.45)
-                          : (isWired ? const Color(0xFF10B981).withValues(alpha: 0.45) : Colors.white.withValues(alpha: 0.12)),
-                      width: 1,
-                    ),
+                        ? AppColors.bluetooth.withValues(alpha: 0.15)
+                        : (isWired ? AppColors.wiredAudio.withValues(alpha: 0.15) : AppColors.background.withValues(alpha: 0.35)),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -234,8 +201,8 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
                             : (isWired ? Icons.headphones_rounded : Icons.phone_android_rounded),
                         size: 16,
                         color: isBt
-                            ? const Color(0xFF60A5FA)
-                            : (isWired ? const Color(0xFF34D399) : Colors.white60),
+                            ? AppColors.bluetoothLight
+                            : (isWired ? AppColors.wiredAudioLight : AppColors.textMuted),
                       ),
                       if (isBt && vol.bluetoothDeviceName.isNotEmpty) ...[
                         const SizedBox(width: 6),
@@ -244,7 +211,7 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
                           child: Text(
                             vol.bluetoothDeviceName,
                             style: const TextStyle(
-                              color: Color(0xFF93C5FD),
+                              color: AppColors.bluetoothText,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),
@@ -272,12 +239,8 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.12),
-                    width: 1,
-                  ),
+                  color: AppColors.background.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -305,7 +268,8 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        fontFamily: 'monospace',
+                        fontFamily: AppTypography.monoFont,
+                        fontFeatures: AppColors.tabularFigures,
                       ),
                     ),
                     const SizedBox(width: 2),
@@ -350,10 +314,9 @@ class _ActiveCallBarState extends ConsumerState<ActiveCallBar>
               backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              elevation: 4,
-              shadowColor: AppColors.error.withValues(alpha: 0.5),
+              elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
           ),

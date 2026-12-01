@@ -155,7 +155,6 @@ class _ServerControlPanelState extends State<ServerControlPanel> {
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
                   letterSpacing: 1.5,
-                  fontFamily: 'Outfit',
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -237,7 +236,7 @@ class _ServerControlPanelState extends State<ServerControlPanel> {
                       child: Text(
                         _serverUrl!.replaceAll("http://", "").replaceAll(":8080", ""),
                         style: const TextStyle(
-                          fontFamily: 'monospace',
+                          fontFamily: AppTypography.monoFont,
                           fontSize: 11,
                           color: AppColors.textSecondary,
                         ),
@@ -277,7 +276,7 @@ class _ServerControlPanelState extends State<ServerControlPanel> {
                   child: Text(
                     log,
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFamily: AppTypography.monoFont,
                       fontSize: 11,
                       color: logColor,
                       height: 1.3,

@@ -30,6 +30,7 @@ import android.provider.Telephony
 import android.telecom.TelecomManager
 import android.telephony.PhoneStateListener
 import android.telephony.SmsManager
+import android.telephony.SmsMessage
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
@@ -553,7 +554,7 @@ class SmsHostNativePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
             try {
                 if (!hasPermission(Manifest.permission.SEND_SMS)) {
                     mainHandler.post { result.error("NO_PERMISSION", "SEND_SMS permission not granted", null) }
-                    return@Thread
+                    return@execute
                 }
 
                 val smsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -594,7 +595,7 @@ class SmsHostNativePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 if (!hasPermission(Manifest.permission.READ_SMS)) {
                     Log.w(TAG, "getMessages: READ_SMS not granted yet, returning empty list")
                     mainHandler.post { result.success(emptyList<Map<String, Any?>>()) }
-                    return@Thread
+                    return@execute
                 }
 
                 val messages = ArrayList<HashMap<String, Any?>>()
@@ -688,7 +689,7 @@ class SmsHostNativePlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
                 if (!hasPermission(Manifest.permission.READ_SMS)) {
                     Log.w(TAG, "getThreads: READ_SMS not granted yet, returning empty list")
                     mainHandler.post { result.success(emptyList<Map<String, Any?>>()) }
-                    return@Thread
+                    return@execute
                 }
 
                 Log.d(TAG, "Fetching threads with limit $limit")

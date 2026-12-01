@@ -205,7 +205,6 @@ class _BroadcastWizardDialogState extends ConsumerState<BroadcastWizardDialog> {
                           fontSize: 17,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.2,
-                          fontFamily: 'Outfit',
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -558,7 +557,7 @@ class _BroadcastWizardDialogState extends ConsumerState<BroadcastWizardDialog> {
       maxLines: null,
       expands: true,
       textAlignVertical: TextAlignVertical.top,
-      style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontFamily: 'monospace'),
+      style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontFamily: AppTypography.monoFont),
       decoration: InputDecoration(
         hintText: "Введите или вставьте номера (по одному на строку или через запятую):\n+79991234567, Иван\n+79031112233, Анна\n89265554433",
         hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -691,7 +690,7 @@ class _BroadcastWizardDialogState extends ConsumerState<BroadcastWizardDialog> {
             maxLines: null,
             expands: true,
             textAlignVertical: TextAlignVertical.top,
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontFamily: 'monospace'),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontFamily: AppTypography.monoFont),
             decoration: InputDecoration(
               hintText: "Вставьте данные в формате CSV (с заголовками или без):\nphone,name,order_id\n+79991234567,Иван,1045\n+79031112233,Анна,1046",
               hintStyle: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -1180,7 +1179,7 @@ class _BroadcastWizardDialogState extends ConsumerState<BroadcastWizardDialog> {
           children: [
             Icon(icon, color: color, size: 20),
             const SizedBox(height: 10),
-            Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: color, fontFamily: 'Outfit')),
+            Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: color, )),
             const SizedBox(height: 2),
             Text(title, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
           ],

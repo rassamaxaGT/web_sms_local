@@ -158,8 +158,8 @@ class _ChatScreenState extends State<ChatScreen> with SingleTickerProviderStateM
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              Color(0x186366F1), // 9% opacity blue-violet
-                              Color(0x006366F1),
+                              AppColors.meshPrimary, // 9% opacity blue-violet
+                              AppColors.meshPrimaryZero,
                             ],
                           ),
                         ),
@@ -176,8 +176,8 @@ class _ChatScreenState extends State<ChatScreen> with SingleTickerProviderStateM
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              Color(0x10818CF8), // 6% opacity lavender
-                              Color(0x00818CF8),
+                              AppColors.meshSecondary, // 6% opacity lavender
+                              AppColors.meshSecondaryZero,
                             ],
                           ),
                         ),

@@ -316,8 +316,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                         color: AppColors.textPrimary, 
                         fontWeight: FontWeight.bold, 
                         fontSize: 14,
-                        fontFamily: 'Outfit',
-                      ),
+                        ),
                     ),
                     SizedBox(height: 4),
                     Text(
@@ -400,8 +399,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                   color: AppColors.accentLight,
                   fontWeight: FontWeight.bold,
                   fontSize: 22,
-                  fontFamily: 'Outfit',
-                ),
+                  ),
               ),
             ),
             const SizedBox(width: 16),
@@ -418,8 +416,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: AppColors.textPrimary,
-                            fontFamily: 'Outfit',
-                          ),
+                            ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -429,19 +426,18 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: Colors.deepPurpleAccent.withValues(alpha: 0.18),
+                            color: AppColors.seller.withValues(alpha: 0.16),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: Colors.deepPurpleAccent.withValues(alpha: 0.5)),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.storefront_rounded, size: 13, color: Colors.purpleAccent),
+                              Icon(Icons.storefront_rounded, size: 13, color: AppColors.seller),
                               SizedBox(width: 4),
                               Text(
                                 'Селлер',
                                 style: TextStyle(
-                                  color: Colors.purpleAccent,
+                                  color: AppColors.seller,
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -508,12 +504,12 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                   child: IconButton(
                     icon: Icon(
                       isCurrentCall ? Icons.call_end_rounded : Icons.phone_in_talk_rounded,
-                      color: isCurrentCall ? AppColors.error : Colors.greenAccent,
+                      color: isCurrentCall ? AppColors.error : AppColors.success,
                       size: 18,
                     ),
                     style: IconButton.styleFrom(
-                      backgroundColor: (isCurrentCall ? AppColors.error : Colors.greenAccent).withValues(alpha: 0.15),
-                      hoverColor: (isCurrentCall ? AppColors.error : Colors.greenAccent).withValues(alpha: 0.25),
+                      backgroundColor: (isCurrentCall ? AppColors.error : AppColors.success).withValues(alpha: 0.15),
+                      hoverColor: (isCurrentCall ? AppColors.error : AppColors.success).withValues(alpha: 0.25),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       padding: const EdgeInsets.all(10),
                     ),
@@ -592,7 +588,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                                   color: AppColors.textPrimary,
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  fontFamily: 'monospace',
+                                  fontFamily: AppTypography.monoFont,
                                 ),
                               ),
                             ],
@@ -637,14 +633,9 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                     decoration: BoxDecoration(
                       color: isBt
-                          ? const Color(0xFF3B82F6).withValues(alpha: 0.15)
-                          : const Color(0xFF10B981).withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: isBt
-                            ? const Color(0xFF3B82F6).withValues(alpha: 0.35)
-                            : const Color(0xFF10B981).withValues(alpha: 0.35),
-                      ),
+                          ? AppColors.bluetooth.withValues(alpha: 0.15)
+                          : AppColors.wiredAudio.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -652,16 +643,15 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                         Icon(
                           isBt ? Icons.bluetooth_audio_rounded : Icons.headphones_rounded,
                           size: 15,
-                          color: isBt ? const Color(0xFF60A5FA) : const Color(0xFF34D399),
+                          color: isBt ? AppColors.bluetoothLight : AppColors.wiredAudioLight,
                         ),
                         const SizedBox(width: 5),
                         Text(
                           name,
                           style: TextStyle(
-                            color: isBt ? const Color(0xFF93C5FD) : const Color(0xFF6EE7B7),
+                            color: isBt ? AppColors.bluetoothText : AppColors.wiredAudioText,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            fontFamily: 'Outfit',
                           ),
                         ),
                       ],
@@ -767,7 +757,6 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
               color: AppColors.accentLight,
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              fontFamily: 'Outfit',
               letterSpacing: 0.5,
             ),
           ),
@@ -835,8 +824,11 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               const Text(
                 "Заметки и реквизиты",
@@ -852,6 +844,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                 child: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.domain_verification_rounded, size: 14, color: AppColors.accentLight),
                       SizedBox(width: 4),
@@ -934,8 +927,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
               color: AppColors.accentLight,
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              fontFamily: 'Outfit',
-            ),
+              ),
           ),
           const SizedBox(height: 16),
           Row(
@@ -945,6 +937,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                 flex: 2,
                 child: DropdownButtonFormField<String>(
                   initialValue: _selectedStatus,
+                  isExpanded: true,
                   dropdownColor: AppColors.cardBgSolid,
                   style: const TextStyle(color: AppColors.textPrimary, fontSize: 13),
                   decoration: const InputDecoration(
@@ -1048,17 +1041,15 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
             color: AppColors.accentLight,
             fontSize: 14,
             fontWeight: FontWeight.bold,
-            fontFamily: 'Outfit',
-          ),
+            ),
         ),
         const SizedBox(height: 12),
         if (hasCallback)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.accent.withValues(alpha: 0.08),
+              color: AppColors.accent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
             ),
             child: Row(
               children: [
@@ -1201,8 +1192,7 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
                       color: AppColors.accentLight,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'Outfit',
-                    ),
+                      ),
                   ),
                   const SizedBox(width: 8),
                   Container(
@@ -1240,12 +1230,12 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
           const SizedBox(height: 12),
 
           // Filter selector tabs
-          Row(
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
             children: [
               _buildFilterChip("Все ($totalCount)", "all"),
-              const SizedBox(width: 6),
               _buildFilterChip("Телефон (${deviceCalls.length})", "device"),
-              const SizedBox(width: 6),
               _buildFilterChip("CRM (${crmRecords.length})", "crm"),
             ],
           ),
@@ -1358,11 +1348,11 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
       statusTitle = "Пропущенный вызов";
     } else if (isIncoming) {
       icon = Icons.call_received_rounded;
-      color = const Color(0xFF38BDF8);
+      color = AppColors.info;
       statusTitle = "Входящий звонок";
     } else {
       icon = Icons.call_made_rounded;
-      color = const Color(0xFF10B981);
+      color = AppColors.wiredAudio;
       statusTitle = call.durationSeconds > 0 ? "Исходящий звонок" : "Исходящий (нет ответа)";
     }
 
@@ -1421,17 +1411,17 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                color: AppColors.wiredAudio.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
               ),
               child: Text(
                 _formatDuration(call.durationSeconds),
                 style: const TextStyle(
-                  color: Color(0xFF10B981),
+                  color: AppColors.wiredAudio,
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'monospace',
+                  fontFamily: AppTypography.monoFont,
+                  fontFeatures: AppColors.tabularFigures,
                 ),
               ),
             )
@@ -1449,19 +1439,19 @@ class _ClientCardViewState extends ConsumerState<ClientCardView> {
     Color statusColor;
     switch (record.status) {
       case 'успех':
-        statusColor = Colors.greenAccent;
+        statusColor = AppColors.success;
         break;
       case 'перезвон':
-        statusColor = Colors.orangeAccent;
+        statusColor = AppColors.warning;
         break;
       case 'ндз':
-        statusColor = Colors.redAccent;
+        statusColor = AppColors.error;
         break;
       case 'пропущен':
         statusColor = AppColors.error;
         break;
       default:
-        statusColor = Colors.blueAccent;
+        statusColor = AppColors.info;
     }
 
     return Padding(

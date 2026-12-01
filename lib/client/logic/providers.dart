@@ -297,6 +297,10 @@ class TemplatesNotifier extends Notifier<List<SmsTemplateDto>> {
     return [];
   }
 
+  void set(List<SmsTemplateDto> items) {
+    state = items;
+  }
+
   Future<void> load() async {
     final api = ref.read(apiClientProvider);
     if (api == null) return;
@@ -466,6 +470,10 @@ class ContactsNotifier extends Notifier<List<ContactDto>> {
   @override
   List<ContactDto> build() {
     return [];
+  }
+
+  void set(List<ContactDto> items) {
+    state = items;
   }
 
   Future<void> load() async {

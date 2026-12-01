@@ -137,8 +137,7 @@ class _CallbackScheduleDialogState extends State<CallbackScheduleDialog> {
                   style: TextStyle(
                     color: AppColors.accentLight,
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: 'Outfit',
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 IconButton(

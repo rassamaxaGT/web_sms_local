@@ -55,11 +55,11 @@ class HighlightingTextController extends TextEditingController {
               decoration: TextDecoration.underline,
               decorationStyle: TextDecorationStyle.wavy,
               decorationColor: isSpam
-                  ? Colors.deepOrangeAccent
+                  ? AppColors.spamWarning
                   : AppColors.warning,
               backgroundColor: isSpam
-                  ? const Color(0x33FF9800)
-                  : const Color(0x22818CF8), // Glowing amber vs indigo-violet
+                  ? AppColors.warning.withValues(alpha: 0.2)
+                  : AppColors.accentLight.withValues(alpha: 0.13),
             ),
           ),
         );
@@ -356,11 +356,11 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
     final hasSpam = spamIssues.isNotEmpty;
 
     final barBgColor = hasSpam
-        ? const Color(0x29FF9800) // Translucent amber/orange
-        : AppColors.msgSent.withValues(alpha: 0.12); // Translucent slate/indigo
+        ? AppColors.warning.withValues(alpha: 0.16)
+        : AppColors.msgSent.withValues(alpha: 0.12);
 
     final borderColor = hasSpam
-        ? const Color(0xFFFF9800).withValues(alpha: 0.3)
+        ? AppColors.warning.withValues(alpha: 0.3)
         : AppColors.border;
 
     return Container(
@@ -385,9 +385,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                   Icon(
                     hasSpam ? Icons.gavel_rounded : Icons.spellcheck_rounded,
                     size: 18,
-                    color: hasSpam
-                        ? const Color(0xFFFF9800)
-                        : AppColors.accentLight,
+                    color: hasSpam ? AppColors.warning : AppColors.accentLight,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -469,11 +467,11 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                         : "";
 
                     final itemBgColor = isSpam
-                        ? const Color(0x1FFF5722)
+                        ? AppColors.spamWarning.withValues(alpha: 0.12)
                         : AppColors.msgReceived.withValues(alpha: 0.4);
 
                     final itemBorderColor = isSpam
-                        ? const Color(0xFFFF5722).withValues(alpha: 0.3)
+                        ? AppColors.spamWarning.withValues(alpha: 0.3)
                         : AppColors.border;
 
                     return Container(
@@ -531,7 +529,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                                       Text(
                                         "\"${issue.suggestion}\"",
                                         style: const TextStyle(
-                                          color: Colors.greenAccent,
+                                          color: AppColors.success,
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -561,7 +559,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                                         child: const Text(
                                           "Применить",
                                           style: TextStyle(
-                                            color: Colors.greenAccent,
+                                            color: AppColors.success,
                                             fontSize: 10,
                                             fontWeight: FontWeight.bold,
                                             decoration:
@@ -689,15 +687,15 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                 onTap: () => setState(() => _isTemplateOpen = !_isTemplateOpen),
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: _isTemplateOpen
                         ? AppColors.accent.withValues(alpha: 0.2)
-                        : AppColors.msgSent,
+                        : AppColors.surfaceElevated,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: _isTemplateOpen ? AppColors.accent : AppColors.border,
-                    ),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -727,8 +725,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
             ],
           ),
 
-          if (_currentValidationText.isNotEmpty)
-            _buildBillingChip(billing),
+          if (_currentValidationText.isNotEmpty) _buildBillingChip(billing),
         ],
       ),
     );
@@ -762,17 +759,16 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
 
           // Text Field Input with Embedded Send Button
           Padding(
-            padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16, top: 2),
+            padding: const EdgeInsets.only(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              top: 2,
+            ),
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.msgReceived,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: hasIssues
-                      ? AppColors.warning.withValues(alpha: 0.5)
-                      : AppColors.border,
-                  width: 1,
-                ),
+                color: AppColors.surfaceElevated,
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Stack(
                 alignment: Alignment.bottomRight,
@@ -816,13 +812,6 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                             decoration: BoxDecoration(
                               color: AppColors.accent,
                               borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.accent.withValues(alpha: 0.3),
-                                  blurRadius: 6,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
                             ),
                             child: const Icon(
                               Icons.send_rounded,
@@ -847,19 +836,19 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
     final hasWarning = billing.segmentCount > 1;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final glowColor = hasWarning
-        ? const Color(0xFFFF9800)
-        : AppColors.accentLight;
+    final glowColor = hasWarning ? AppColors.warning : AppColors.accentLight;
 
     return GlassCard(
-      blur: 10,
+      blur: 0,
       borderRadius: 10,
       color: hasWarning
-          ? const Color(0x1FFF9800)
-          : (isDark ? const Color(0x14FFFFFF) : const Color(0x0A000000)),
+          ? AppColors.warning.withValues(alpha: 0.12)
+          : (isDark
+                ? AppColors.borderSubtle
+                : AppColors.borderLight.withValues(alpha: 0.04)),
       border: Border.all(
         color: hasWarning
-            ? const Color(0xFFFF9800).withValues(alpha: 0.4)
+            ? AppColors.warning.withValues(alpha: 0.4)
             : AppColors.border,
         width: 1.0,
       ),
@@ -903,11 +892,12 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
             "${billing.segmentCount} СМС",
             style: TextStyle(
               color: hasWarning
-                  ? const Color(0xFFFF9800)
+                  ? AppColors.warning
                   : (isDark
                         ? AppColors.textPrimary
                         : AppColors.textPrimaryLight),
               fontSize: 11.5,
+              fontFeatures: AppColors.tabularFigures,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -1041,7 +1031,6 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.5,
-                        fontFamily: 'Outfit',
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -1090,13 +1079,12 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.msgReceived.withValues(
-                                alpha: 0.4,
-                              ),
+                              color: AppColors.surfaceElevated,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.border),
                             ),
-                            child: ListTile(
+                            child: Material(
+                              type: MaterialType.transparency,
+                              child: ListTile(
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 14,
                                 vertical: 4,
@@ -1140,6 +1128,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                                 SfxService.playSuccess();
                               },
                             ),
+                            ),
                           );
                         },
                       ),
@@ -1160,7 +1149,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
         backgroundColor: AppColors.cardBgSolid,
         title: const Text(
           "Новый шаблон",
-          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1266,7 +1255,6 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
               Text(
                 contact.name.isEmpty ? "Подписать клиента" : "Контакт",
                 style: const TextStyle(
-                  fontFamily: 'Outfit',
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
                 ),
@@ -1355,16 +1343,16 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                           Color statusColor;
                           switch (record.status) {
                             case 'успех':
-                              statusColor = Colors.greenAccent;
+                              statusColor = AppColors.success;
                               break;
                             case 'перезвон':
-                              statusColor = Colors.orangeAccent;
+                              statusColor = AppColors.warning;
                               break;
                             case 'ндз':
-                              statusColor = Colors.redAccent;
+                              statusColor = AppColors.error;
                               break;
                             default:
-                              statusColor = Colors.blueAccent;
+                              statusColor = AppColors.info;
                           }
 
                           return Padding(
@@ -1385,10 +1373,14 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                                         vertical: 2,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: statusColor.withValues(alpha: 0.1),
+                                        color: statusColor.withValues(
+                                          alpha: 0.1,
+                                        ),
                                         borderRadius: BorderRadius.circular(4),
                                         border: Border.all(
-                                          color: statusColor.withValues(alpha: 0.4),
+                                          color: statusColor.withValues(
+                                            alpha: 0.4,
+                                          ),
                                         ),
                                       ),
                                       child: Text(
@@ -1536,29 +1528,48 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                   const SizedBox(height: 8),
                   if (selectedCallbackTime != null)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.accent.withValues(alpha: 0.25)),
+                        border: Border.all(
+                          color: AppColors.accent.withValues(alpha: 0.25),
+                        ),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.access_alarm_rounded, color: AppColors.accentLight, size: 14),
+                          const Icon(
+                            Icons.access_alarm_rounded,
+                            color: AppColors.accentLight,
+                            size: 14,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               "Запланирован: ${_formatDateTimeString(selectedCallbackTime!)}",
-                              style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600),
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.edit_rounded, color: AppColors.accentLight, size: 14),
+                            icon: const Icon(
+                              Icons.edit_rounded,
+                              color: AppColors.accentLight,
+                              size: 14,
+                            ),
                             tooltip: "Изменить",
                             onPressed: () async {
                               final result = await showDialog<DateTime>(
                                 context: context,
-                                builder: (ctx2) => CallbackScheduleDialog(initialDateTime: selectedCallbackTime),
+                                builder: (ctx2) => CallbackScheduleDialog(
+                                  initialDateTime: selectedCallbackTime,
+                                ),
                               );
                               if (result != null) {
                                 setDialogState(() {
@@ -1571,7 +1582,11 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                           ),
                           const SizedBox(width: 8),
                           IconButton(
-                            icon: const Icon(Icons.delete_outline_rounded, color: AppColors.error, size: 14),
+                            icon: const Icon(
+                              Icons.delete_outline_rounded,
+                              color: AppColors.error,
+                              size: 14,
+                            ),
                             tooltip: "Удалить",
                             onPressed: () {
                               setDialogState(() {
@@ -1589,18 +1604,35 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                       width: double.infinity,
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.accent.withValues(alpha: 0.12),
+                          backgroundColor: AppColors.accent.withValues(
+                            alpha: 0.12,
+                          ),
                           foregroundColor: AppColors.accentLight,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                          side: BorderSide(color: AppColors.accent.withValues(alpha: 0.3)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          side: BorderSide(
+                            color: AppColors.accent.withValues(alpha: 0.3),
+                          ),
                           padding: const EdgeInsets.symmetric(vertical: 10),
                         ),
-                        icon: const Icon(Icons.calendar_today_rounded, size: 14),
-                        label: const Text("Запланировать перезвон", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        icon: const Icon(
+                          Icons.calendar_today_rounded,
+                          size: 14,
+                        ),
+                        label: const Text(
+                          "Запланировать перезвон",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         onPressed: () async {
                           final result = await showDialog<DateTime>(
                             context: context,
-                            builder: (ctx2) => CallbackScheduleDialog(initialDateTime: selectedCallbackTime),
+                            builder: (ctx2) => CallbackScheduleDialog(
+                              initialDateTime: selectedCallbackTime,
+                            ),
                           );
                           if (result != null) {
                             setDialogState(() {
@@ -1768,7 +1800,6 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
                         color: AppColors.textPrimary,
-                        fontFamily: 'Outfit',
                       ),
                     ),
                     const SizedBox(width: 6),
@@ -2257,21 +2288,33 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
           Consumer(
             builder: (context, ref, _) {
               final activeCall = ref.watch(activeCallProvider);
-              final isCurrentCall = activeCall.isInCall &&
+              final isCurrentCall =
+                  activeCall.isInCall &&
                   activeCall.phoneNumber != null &&
-                  RecipientImporter.isSamePhone(activeCall.phoneNumber!, widget.phone);
+                  RecipientImporter.isSamePhone(
+                    activeCall.phoneNumber!,
+                    widget.phone,
+                  );
 
               return Tooltip(
-                message: isCurrentCall ? "Сбросить звонок" : "Позвонить с телефона",
+                message: isCurrentCall
+                    ? "Сбросить звонок"
+                    : "Позвонить с телефона",
                 child: IconButton(
                   icon: Icon(
-                    isCurrentCall ? Icons.call_end_rounded : Icons.phone_in_talk_rounded,
-                    color: isCurrentCall ? AppColors.error : Colors.greenAccent,
+                    isCurrentCall
+                        ? Icons.call_end_rounded
+                        : Icons.phone_in_talk_rounded,
+                    color: isCurrentCall ? AppColors.error : AppColors.success,
                     size: 20,
                   ),
                   style: IconButton.styleFrom(
-                    backgroundColor: (isCurrentCall ? AppColors.error : Colors.greenAccent).withValues(alpha: 0.12),
-                    hoverColor: (isCurrentCall ? AppColors.error : Colors.greenAccent).withValues(alpha: 0.22),
+                    backgroundColor:
+                        (isCurrentCall ? AppColors.error : AppColors.success)
+                            .withValues(alpha: 0.12),
+                    hoverColor:
+                        (isCurrentCall ? AppColors.error : AppColors.success)
+                            .withValues(alpha: 0.22),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -2285,17 +2328,26 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                     final api = ref.read(apiClientProvider);
                     if (api != null) {
                       try {
-                        ref.read(activeCallProvider.notifier).startCall(widget.phone, contactName: contact.name);
+                        ref
+                            .read(activeCallProvider.notifier)
+                            .startCall(widget.phone, contactName: contact.name);
                         await api.makeCall(widget.phone, subId);
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text("Команда на вызов отправлена на телефон")),
+                          const SnackBar(
+                            content: Text(
+                              "Команда на вызов отправлена на телефон",
+                            ),
+                          ),
                         );
                         SfxService.playSent();
                       } catch (e) {
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Ошибка вызова: $e"), backgroundColor: AppColors.error),
+                          SnackBar(
+                            content: Text("Ошибка вызова: $e"),
+                            backgroundColor: AppColors.error,
+                          ),
                         );
                       }
                     }
@@ -2415,15 +2467,33 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
                 }
                 final index = hasMore ? i - 1 : i;
                 final msg = messages[index];
-                bool showDate =
-                    index == 0 ||
-                    !_isSameDay(messages[index - 1].date, msg.date);
+                final prevMsg = index > 0 ? messages[index - 1] : null;
+                final nextMsg = index + 1 < messages.length
+                    ? messages[index + 1]
+                    : null;
+                final showDate =
+                    prevMsg == null || !_isSameDay(prevMsg.date, msg.date);
+                final nextShowsDate =
+                    nextMsg == null || !_isSameDay(msg.date, nextMsg.date);
+
+                const groupGapMs = 5 * 60 * 1000;
+                final isFirstInGroup =
+                    showDate ||
+                    prevMsg.isSent != msg.isSent ||
+                    (msg.date - prevMsg.date).abs() > groupGapMs;
+                final isLastInGroup =
+                    nextShowsDate ||
+                    nextMsg.isSent != msg.isSent ||
+                    (nextMsg.date - msg.date).abs() > groupGapMs;
+
                 return Column(
                   children: [
                     if (showDate) _buildDateLabel(msg.date),
                     MessageBubble(
                       message: msg,
                       simName: _getSimName(msg.subId, sims),
+                      isFirstInGroup: isFirstInGroup,
+                      isLastInGroup: isLastInGroup,
                     ),
                   ],
                 );
@@ -2469,7 +2539,7 @@ class _ChatWindowState extends ConsumerState<ChatWindow> {
         backgroundColor: AppColors.cardBgSolid,
         title: const Text(
           "Удалить чат?",
-          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
         content: const Text(
           "Эта переписка будет навсегда удалена с вашего телефона.",

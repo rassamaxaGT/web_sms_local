@@ -85,7 +85,6 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w900,
-                                fontFamily: 'Outfit',
                                 color: AppColors.textPrimary,
                               ),
                               overflow: TextOverflow.ellipsis,
@@ -201,7 +200,7 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
                             ),
                             Text(
                               "${(campaign.progressPercentage * 100).toStringAsFixed(1)}%",
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.accent, fontFamily: 'Outfit'),
+                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.accent, ),
                             ),
                           ],
                         ),
@@ -249,7 +248,6 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
                           fontSize: 14,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 1.2,
-                          fontFamily: 'Outfit',
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -358,7 +356,7 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(value, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: color, fontFamily: 'Outfit')),
+                Text(value, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: color, )),
                 Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
               ],
             ),
@@ -418,7 +416,7 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
             width: 28,
             child: Text(
               "$num",
-              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary, fontFamily: 'monospace'),
+              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary, fontFamily: AppTypography.monoFont),
             ),
           ),
 
@@ -517,7 +515,7 @@ class _BroadcastMonitorViewState extends ConsumerState<BroadcastMonitorView> {
                 controller: TextEditingController(text: csvContent),
                 maxLines: 8,
                 readOnly: true,
-                style: const TextStyle(color: AppColors.textPrimary, fontSize: 11, fontFamily: 'monospace'),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 11, fontFamily: AppTypography.monoFont),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: Colors.black26,

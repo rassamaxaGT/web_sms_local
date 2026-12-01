@@ -57,7 +57,6 @@ class BroadcastHubView extends ConsumerWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.5,
-                        fontFamily: 'Outfit',
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -136,7 +135,6 @@ class BroadcastHubView extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                fontFamily: 'Outfit',
                 color: AppColors.textPrimary,
               ),
             ),

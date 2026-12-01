@@ -176,8 +176,7 @@ class _ContractorLookupDialogState
                   color: AppColors.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'Outfit',
-                ),
+                  ),
               ),
               SizedBox(height: 2),
               Text(
@@ -387,16 +386,16 @@ class _ContractorLookupDialogState
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
                           color: item.isIndividual
-                              ? Colors.indigoAccent.withValues(alpha: 0.2)
-                              : Colors.tealAccent.withValues(alpha: 0.15),
+                              ? AppColors.accentLight.withValues(alpha: 0.2)
+                              : AppColors.teal.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           item.typeLabel,
                           style: TextStyle(
                             color: item.isIndividual
-                                ? Colors.indigoAccent
-                                : Colors.tealAccent,
+                                ? AppColors.accentLight
+                                : AppColors.teal,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                           ),
@@ -407,19 +406,19 @@ class _ContractorLookupDialogState
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Colors.deepPurpleAccent.withValues(alpha: 0.2),
+                            color: AppColors.seller.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: Colors.deepPurpleAccent.withValues(alpha: 0.5)),
+                            border: Border.all(color: AppColors.seller.withValues(alpha: 0.5)),
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.storefront_rounded, size: 10, color: Colors.purpleAccent),
+                              Icon(Icons.storefront_rounded, size: 10, color: AppColors.seller),
                               SizedBox(width: 3),
                               Text(
                                 'Селлер',
                                 style: TextStyle(
-                                  color: Colors.purpleAccent,
+                                  color: AppColors.seller,
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -555,19 +554,19 @@ class _ContractorLookupDialogState
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Colors.deepPurpleAccent.withValues(alpha: 0.18),
+                    color: AppColors.seller.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: Colors.deepPurpleAccent.withValues(alpha: 0.5)),
+                    border: Border.all(color: AppColors.seller.withValues(alpha: 0.5)),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.storefront_rounded, size: 13, color: Colors.purpleAccent),
+                      Icon(Icons.storefront_rounded, size: 13, color: AppColors.seller),
                       SizedBox(width: 4),
                       Text(
                         'Селлер',
                         style: TextStyle(
-                          color: Colors.purpleAccent,
+                          color: AppColors.seller,
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
@@ -673,18 +672,18 @@ class _ContractorLookupDialogState
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
-                        color: Colors.deepPurpleAccent.withValues(alpha: 0.15),
+                        color: AppColors.seller.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.purpleAccent.withValues(alpha: 0.4)),
+                        border: Border.all(color: AppColors.seller.withValues(alpha: 0.4)),
                       ),
                       child: const Row(
                         children: [
-                          Icon(Icons.storefront_rounded, color: Colors.purpleAccent, size: 16),
+                          Icon(Icons.storefront_rounded, color: AppColors.seller, size: 16),
                           SizedBox(width: 8),
                           Text(
                             'Селлер',
                             style: TextStyle(
-                              color: Colors.purpleAccent,
+                              color: AppColors.seller,
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
                             ),
@@ -719,13 +718,13 @@ class _ContractorLookupDialogState
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: (mainOk.code == '47.91' || mainOk.code.startsWith('47.91.'))
-                                ? Colors.deepPurpleAccent.withValues(alpha: 0.12)
-                                : Colors.greenAccent.withValues(alpha: 0.1),
+                                ? AppColors.seller.withValues(alpha: 0.12)
+                                : AppColors.success.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: (mainOk.code == '47.91' || mainOk.code.startsWith('47.91.'))
-                                  ? Colors.purpleAccent.withValues(alpha: 0.4)
-                                  : Colors.greenAccent.withValues(alpha: 0.3),
+                                  ? AppColors.seller.withValues(alpha: 0.4)
+                                  : AppColors.success.withValues(alpha: 0.3),
                             ),
                           ),
                           child: Row(
@@ -735,16 +734,16 @@ class _ContractorLookupDialogState
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: (mainOk.code == '47.91' || mainOk.code.startsWith('47.91.'))
-                                      ? Colors.deepPurpleAccent.withValues(alpha: 0.3)
-                                      : Colors.greenAccent.withValues(alpha: 0.25),
+                                      ? AppColors.seller.withValues(alpha: 0.3)
+                                      : AppColors.success.withValues(alpha: 0.25),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
                                   mainOk.code,
                                   style: TextStyle(
                                     color: (mainOk.code == '47.91' || mainOk.code.startsWith('47.91.'))
-                                        ? Colors.purpleAccent
-                                        : Colors.greenAccent,
+                                        ? AppColors.seller
+                                        : AppColors.success,
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -755,13 +754,13 @@ class _ContractorLookupDialogState
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: Colors.purpleAccent.withValues(alpha: 0.2),
+                                    color: AppColors.seller.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
                                     'Селлер',
                                     style: TextStyle(
-                                      color: Colors.purpleAccent,
+                                      color: AppColors.seller,
                                       fontSize: 9.5,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -776,7 +775,7 @@ class _ContractorLookupDialogState
                                     const Text(
                                       'ОСНОВНОЙ ВИД ДЕЯТЕЛЬНОСТИ',
                                       style: TextStyle(
-                                        color: Colors.greenAccent,
+                                        color: AppColors.success,
                                         fontSize: 9.5,
                                         fontWeight: FontWeight.bold,
                                         letterSpacing: 0.5,
@@ -805,9 +804,9 @@ class _ContractorLookupDialogState
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.greenAccent.withValues(alpha: 0.1),
+                        color: AppColors.success.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.greenAccent.withValues(alpha: 0.3)),
+                        border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -815,13 +814,13 @@ class _ContractorLookupDialogState
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.greenAccent.withValues(alpha: 0.25),
+                              color: AppColors.success.withValues(alpha: 0.25),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               contractor.mainOkvedCode!,
                               style: const TextStyle(
-                                color: Colors.greenAccent,
+                                color: AppColors.success,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -835,7 +834,7 @@ class _ContractorLookupDialogState
                                 const Text(
                                   'ОСНОВНОЙ ВИД ДЕЯТЕЛЬНОСТИ',
                                   style: TextStyle(
-                                    color: Colors.greenAccent,
+                                    color: AppColors.success,
                                     fontSize: 9.5,
                                     fontWeight: FontWeight.bold,
                                     letterSpacing: 0.5,
@@ -919,12 +918,12 @@ class _ContractorLookupDialogState
                                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                                   decoration: BoxDecoration(
                                     color: (ok.code == '47.91' || ok.code.startsWith('47.91.'))
-                                        ? Colors.deepPurpleAccent.withValues(alpha: 0.25)
+                                        ? AppColors.seller.withValues(alpha: 0.25)
                                         : AppColors.surface,
                                     borderRadius: BorderRadius.circular(4),
                                     border: Border.all(
                                       color: (ok.code == '47.91' || ok.code.startsWith('47.91.'))
-                                          ? Colors.purpleAccent.withValues(alpha: 0.6)
+                                          ? AppColors.seller.withValues(alpha: 0.6)
                                           : AppColors.border,
                                     ),
                                   ),
@@ -934,7 +933,7 @@ class _ContractorLookupDialogState
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.bold,
                                       color: (ok.code == '47.91' || ok.code.startsWith('47.91.'))
-                                          ? Colors.purpleAccent
+                                          ? AppColors.seller
                                           : AppColors.accentLight,
                                     ),
                                   ),
@@ -944,13 +943,13 @@ class _ContractorLookupDialogState
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                                     decoration: BoxDecoration(
-                                      color: Colors.purpleAccent.withValues(alpha: 0.2),
+                                      color: AppColors.seller.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: const Text(
                                       'Селлер',
                                       style: TextStyle(
-                                        color: Colors.purpleAccent,
+                                        color: AppColors.seller,
                                         fontSize: 9.5,
                                         fontWeight: FontWeight.bold,
                                       ),

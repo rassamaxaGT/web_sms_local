@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'theme.dart';
 
 /// Single OKVED activity entry with code and Russian description
 class OkvedItem {
@@ -104,14 +105,14 @@ class ContractorDto {
   Color get statusColor {
     switch (status.toUpperCase()) {
       case 'ACTIVE':
-        return const Color(0xFF10B981); // Emerald / green
+        return AppColors.wiredAudio;
       case 'LIQUIDATING':
-        return const Color(0xFFF59E0B); // Amber / orange
+        return AppColors.warningAmber;
       case 'LIQUIDATED':
       case 'BANKRUPT':
-        return const Color(0xFFEF4444); // Red
+        return AppColors.errorSoft;
       default:
-        return Colors.grey;
+        return AppColors.textSecondary;
     }
   }
 

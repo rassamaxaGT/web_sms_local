@@ -29,8 +29,7 @@ subprojects {
         // Проверяем, есть ли у проекта расширение "android"
         val android = extensions.findByName("android") as? com.android.build.gradle.BaseExtension
         if (android != null) {
-            // Поднимем версию SDK для всех плагинов (кроме самого приложения) до 34
-            if (project.name != "app") {
+            if (project.name != "app" && android.compileSdkVersion == null) {
                 android.compileSdkVersion(34)
             }
             

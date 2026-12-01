@@ -131,7 +131,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
       builder: (ctx) => AlertDialog(
         title: const Text(
           "Ввести IP вручную",
-          style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.w600),
+          style: TextStyle(fontWeight: FontWeight.w600),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -255,8 +255,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            Color(0x1F6366F1), // 12% opacity royal blue-violet
-                            Color(0x006366F1),
+                            AppColors.meshPrimary,
+                            AppColors.meshPrimaryZero,
                           ],
                         ),
                       ),
@@ -273,8 +273,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            Color(0x14818CF8), // 8% opacity slate lavender
-                            Color(0x00818CF8),
+                            AppColors.meshSecondary,
+                            AppColors.meshSecondaryZero,
                           ],
                         ),
                       ),
@@ -291,8 +291,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            Color(0x0F4F46E5), // 6% opacity deep violet
-                            Color(0x004F46E5),
+                            AppColors.meshTertiary,
+                            AppColors.meshTertiaryZero,
                           ],
                         ),
                       ),
@@ -360,9 +360,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                         "SMS CLIENT",
                         style: TextStyle(
                           fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 3,
-                          fontFamily: 'Outfit',
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.5,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -458,11 +457,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
               size: 190.0,
               eyeStyle: const QrEyeStyle(
                 eyeShape: QrEyeShape.circle,
-                color: Color(0xFF0F1014),
+                color: AppColors.surfaceInput,
               ),
               dataModuleStyle: const QrDataModuleStyle(
                 dataModuleShape: QrDataModuleShape.circle,
-                color: Color(0xFF0F1014),
+                color: AppColors.surfaceInput,
               ),
             ),
           ),
@@ -500,7 +499,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with SingleTickerProv
                   _foundHost!.replaceAll("http://", "").replaceAll(":8080", ""),
                   style: const TextStyle(
                     fontSize: 12,
-                    fontFamily: 'monospace',
+                    fontFamily: AppTypography.monoFont,
                     color: AppColors.textSecondary,
                   ),
                 ),

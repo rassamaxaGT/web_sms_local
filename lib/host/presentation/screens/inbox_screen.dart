@@ -190,7 +190,6 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
             fontSize: 16,
             fontWeight: FontWeight.w900,
             letterSpacing: 2.0,
-            fontFamily: 'Outfit',
             color: AppColors.textPrimary,
           ),
         ),
@@ -260,8 +259,8 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              Color(0x186366F1), // 9% opacity blue-violet
-                              Color(0x006366F1),
+                              AppColors.meshPrimary, // 9% opacity blue-violet
+                              AppColors.meshPrimaryZero,
                             ],
                           ),
                         ),
@@ -278,8 +277,8 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
                             colors: [
-                              Color(0x10818CF8), // 6% opacity lavender
-                              Color(0x00818CF8),
+                              AppColors.meshSecondary, // 6% opacity lavender
+                              AppColors.meshSecondaryZero,
                             ],
                           ),
                         ),
@@ -367,31 +366,30 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                           margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0x28F59E0B), Color(0x18B45309)],
+                            gradient: LinearGradient(
+                              colors: [AppColors.warningAmber.withValues(alpha: 0.16), AppColors.warningDark.withValues(alpha: 0.10)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0x66F59E0B)),
+                            border: Border.all(color: AppColors.warningAmber.withValues(alpha: 0.40)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.shield_outlined, color: Color(0xFFFBBF24), size: 20),
+                                  Icon(Icons.shield_outlined, color: AppColors.warningLight, size: 20),
                                   SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
                                       "РЕЖИМ БЕЗЛИМИТНОЙ ОТПРАВКИ",
                                       style: TextStyle(
-                                        color: Color(0xFFFBBF24),
+                                        color: AppColors.warningLight,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12,
                                         letterSpacing: 0.8,
-                                        fontFamily: 'Outfit',
-                                      ),
+                                        ),
                                     ),
                                   ),
                                 ],
@@ -404,7 +402,7 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                               const SizedBox(height: 10),
                               ElevatedButton.icon(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFFF59E0B),
+                                  backgroundColor: AppColors.warningAmber,
                                   foregroundColor: Colors.black,
                                   elevation: 0,
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -487,8 +485,8 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                                   alignment: Alignment.centerRight,
                                   padding: const EdgeInsets.only(right: 24),
                                   decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [Color(0x33EF4444), AppColors.error],
+                                    gradient: LinearGradient(
+                                      colors: [AppColors.errorSoft.withValues(alpha: 0.20), AppColors.error],
                                       begin: Alignment.centerLeft,
                                       end: Alignment.centerRight,
                                     ),
@@ -509,7 +507,7 @@ class _InboxScreenState extends State<InboxScreen> with SingleTickerProviderStat
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                                       title: const Text(
                                         "Удалить чат?",
-                                        style: TextStyle(fontFamily: 'Outfit', fontWeight: FontWeight.bold),
+                                        style: TextStyle(fontWeight: FontWeight.bold),
                                       ),
                                       content: const Text(
                                         "Вся история переписки с этим абонентом будет стерта.",
